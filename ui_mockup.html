@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Referral Rule Builder (Mockup)</title>
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #f8fafc; padding: 20px; }
+        .canvas { display: flex; align-items: center; justify-content: center; gap: 40px; padding: 50px; }
+        .node { 
+            background: white; 
+            border: 2px solid #e2e8f0; 
+            border-radius: 12px; 
+            padding: 20px; 
+            width: 250px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .node-header { font-weight: bold; margin-bottom: 15px; color: #475569; }
+        .condition { background: #eff6ff; border-color: #bfdbfe; }
+        .action { background: #f0fdf4; border-color: #bbf7d0; }
+        .logic { background: #fdf2f8; border-color: #fbcfe8; border-radius: 50px; width: 80px; text-align: center; height: 80px; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+        .arrow { font-size: 24px; color: #94a3b8; }
+        
+        pre { background: #1e293b; color: #e2e8f0; padding: 20px; border-radius: 8px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h1>Rule Flow Visualizer</h1>
+    <p>Visual representation of <code>rule_vip_bonus</code></p>
+
+    <div class="canvas">
+        <div class="node condition">
+            <div class="node-header">Referrer Check</div>
+            <div>Fact: <code>referrer.plan</code></div>
+            <div>Op: <code>==</code></div>
+            <div>Value: <code>PAID</code></div>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="node logic">AND</div>
+
+        <div class="arrow">→</div>
+
+        <div class="node condition">
+            <div class="node-header">Event Check</div>
+            <div>Fact: <code>referred.subscribed</code></div>
+            <div>Op: <code>==</code></div>
+            <div>Value: <code>true</code></div>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="node action">
+            <div class="node-header">Action</div>
+            <div>Type: <code>CREDIT_REWARD</code></div>
+            <div>Amount: <code>500</code></div>
+        </div>
+    </div>
+
+    <h2>Underlying AST (JSON)</h2>
+    <pre>
+{
+  "rule_id": "rule_vip_bonus",
+  "conditions": {
+    "all": [
+      { "fact": "referrer.plan", "op": "==", "val": "PAID" },
+      { "fact": "referred.subscribed", "op": "==", "val": true }
+    ]
+  },
+  "actions": [
+    { "type": "CREDIT_REWARD", "amount": 500 }
+  ]
+}
+    </pre>
+</body>
+</html>
